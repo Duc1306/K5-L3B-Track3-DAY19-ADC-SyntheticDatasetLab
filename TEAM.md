@@ -37,15 +37,22 @@ Phân công chi tiết (file nào của ai, mốc thời gian): [PHAN_CONG.md](P
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier): `env.py`, `verifier.py`, `reference_solution.py`, `tests/test_verifier.py`, `REDTEAM.md`.
+Phần 1 (environment, verifier): `env.py`, `verifier.py`, `reference_solution.py`, `redteam.py`, `tests/test_verifier.py`, `REDTEAM.md`.
 
 ### Đóng góp cụ thể
 
-(Điền sau khi làm: task làm gì, verifier kiểm điều kiện nào, ca đã thử lừa verifier, kết quả và cách vá. Ghi một dòng nếu dùng AI coding assistant.)
+- **Task:** `reset(seed)` sinh số kWh, bảng giá 3–6 bậc (giả định, đổi theo seed) và VAT 0 / 8 / 10%. Model phải trả tổng tiền ở dòng cuối dạng `ANSWER: <số>`.
+- **Verifier:** tự tính đáp án bằng số nguyên (làm tròn nửa lên), đòi đúng một dòng `ANSWER`, nằm ở dòng cuối, giá trị chỉ gồm chữ số 0–9 và bằng đáp án. FAIL kèm mã lý do: `no_answer`, `multiple_answers`, `answer_not_last`, `bad_format`, `wrong_value`.
+- **Thử lừa:** 14 ca trên 200 task. Bản v1 bị lách bởi 4 ca: rải nhiều dòng ANSWER, hai đáp án trên một dòng, chèn dấu thập phân (`4.98720` bị đọc thành 498720), ANSWER rồi chữa lại ở dòng sau. Bản v2 chặn cả 4. Chi tiết và giới hạn chưa vá (đáp số đúng nhưng lập luận sai) ở [REDTEAM.md](REDTEAM.md).
+- **Lời giải tham chiếu** tính theo cách khác verifier (cộng từng kWh, VAT bằng `Decimal`) để kiểm chéo phép tính của verifier.
+- Có dùng AI coding assistant (Claude Code) để viết code và tài liệu phần 1. Tôi đã chạy lại và kiểm các kết quả.
 
 ### Bằng chứng
 
-(Điền sau khi làm: đường dẫn file hoặc mã commit, lệnh chạy test verifier và lời giải tham chiếu.)
+- File: [env.py](env.py), [verifier.py](verifier.py), [reference_solution.py](reference_solution.py), [redteam.py](redteam.py), [tests/test_verifier.py](tests/test_verifier.py), [REDTEAM.md](REDTEAM.md).
+- `python reference_solution.py 5000` → `reference PASS 5000/5000 (seed 0..4999)`.
+- `python redteam.py` → bảng 14 ca thử lừa, v1 và v2, trên seed 0..199.
+- `python -m unittest discover tests` → 10 test OK.
 
 ## VoTranCong-2A202604026
 

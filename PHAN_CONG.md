@@ -5,7 +5,7 @@ Mỗi file chỉ có một người sửa, nên không bị chồng việc hay c
 
 | Thành viên | MSSV | Phần | File sở hữu (chỉ người này sửa) |
 | --- | --- | --- | --- |
-| Trịnh Minh Đức | 2A202604078 | Phần 1 · Environment + Verifier | `env.py`, `verifier.py`, `reference_solution.py`, `tests/test_verifier.py`, `REDTEAM.md` |
+| Trịnh Minh Đức | 2A202604078 | Phần 1 · Environment + Verifier | `env.py`, `verifier.py`, `reference_solution.py`, `redteam.py`, `tests/test_verifier.py`, `REDTEAM.md` |
 | Võ Trần Công | 2A202604026 | Phần 2 · Dataset + README | `generate.py`, `filter_stats.py`, `data/` (`runs.jsonl`, `kept.jsonl`, `rejected.jsonl`, `stats.json`), `README.md` nộp bài |
 
 Mỗi người tự điền mục cá nhân của mình trong `TEAM.md`. Phần chung của `TEAM.md` (thông tin nhóm, bảng thành viên) do Công sửa.
@@ -40,8 +40,12 @@ def reset(seed: int) -> dict:
 # verifier.py
 def verify(task: dict, output: str) -> tuple[bool, str]:
     """Tự tính đáp án từ kwh/tiers/vat, tách số sau 'ANSWER:' trong output, so sánh.
-    (True, "ok") nếu PASS, (False, "<lý do>") nếu FAIL, ví dụ "không có dòng ANSWER", "sai: 512340 != 498720"."""
+    (True, "ok") nếu PASS, (False, "<mã lỗi>: <chi tiết>") nếu FAIL, ví dụ "wrong_value: 512340 != 498720".
+    Mã lỗi (phần trước dấu ':') dùng để đếm số mẫu bị loại theo lý do:
+    no_answer, multiple_answers, answer_not_last, bad_format, wrong_value."""
 ```
+
+**Trạng thái:** Phần 1 đã xong và chạy được. Công gọi thẳng `env.reset` và `verifier.verify`, không cần stub nữa.
 
 Số trong ví dụ trên chỉ minh hoạ định dạng, không phải giá điện thật.
 
