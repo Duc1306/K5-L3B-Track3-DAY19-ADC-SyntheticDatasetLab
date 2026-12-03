@@ -8,7 +8,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 - Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):ADC
 - Lớp: `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/Duc1306/K5-L3B-Track3-DAY19-ADC-SyntheticDatasetLab
 - Task nhóm chọn: Tính tiền điện sinh hoạt theo giá bậc thang. Model nhận số kWh và bảng giá các bậc, trả tổng tiền (đồng); verifier so với kết quả code tính.
 
 ## Thành viên
@@ -62,8 +62,8 @@ Phần 2 (sinh, chấm, lọc): `generate.py`, `filter_stats.py`, `data/` (`runs
 
 ### Đóng góp cụ thể
 
-(Điền sau khi làm: model dùng, sinh bao nhiêu, giữ bao nhiêu, loại bao nhiêu và vì sao. Ghi một dòng nếu dùng AI coding assistant.)
+Dùng Nova Pro qua AWS Bedrock. Chọn sau khi chạy thử 6 model (10 task × 3 lượt): Nova Micro, Nova Lite và Qwen3 32B được 0% theo luật chặt; Haiku 4.5 được 86,7%, quá dễ; Claude 3 Haiku đã ngừng hoạt động trên Bedrock nên không gọi được. Lỗi gọi API được ghi riêng, không tính là FAIL. Sinh 300 lượt (60 task × 5), giữ 131, loại 169 (105 wrong_value, 64 no_answer). 75% task có cả PASS lẫn FAIL. Có dùng AI coding assistant (Claude Code).
 
 ### Bằng chứng
 
-(Điền sau khi làm: đường dẫn file hoặc mã commit, lệnh tính lại số sinh / số giữ / số loại.)
+Files: `generate.py`, `filter_stats.py`, `bedrock_client.py`, `data/`, `README.md`. Tính lại số: `python filter_stats.py` (đọc `data/runs.jsonl`, ghi `data/stats.json`). Bảng so sánh model: `python filter_stats.py --compare data/pilot/*.jsonl`.

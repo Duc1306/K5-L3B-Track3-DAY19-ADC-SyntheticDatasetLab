@@ -1,0 +1,113 @@
+{
+  "models": [
+    "apac.amazon.nova-pro-v1:0"
+  ],
+  "n_tasks": 60,
+  "runs_per_task": [
+    5
+  ],
+  "n_generated": 300,
+  "n_call_error": 0,
+  "call_errors": {},
+  "n_graded": 300,
+  "n_kept": 131,
+  "n_rejected": 169,
+  "pass_rate": 0.4367,
+  "rejected_by_reason": {
+    "wrong_value": 105,
+    "no_answer": 64
+  },
+  "tasks_mixed_pass_fail": 45,
+  "tasks_all_pass": 5,
+  "tasks_all_fail": 10,
+  "mixed_task_ratio": 0.75,
+  "format_analysis": {
+    "rejected_format_but_value_correct": {
+      "no_answer": 35
+    },
+    "no_answer_with_bold_markdown": 27,
+    "wrong_value_off_by_le_5_dong": 16,
+    "lenient_pass": 166,
+    "lenient_pass_rate": 0.5533
+  },
+  "truncated_max_tokens": "không ghi (file cũ)",
+  "pass_rate_by_kwh_tier": {
+    "1": {
+      "pass": 28,
+      "n": 50,
+      "pass_rate": 0.56
+    },
+    "2": {
+      "pass": 37,
+      "n": 75,
+      "pass_rate": 0.4933
+    },
+    "3": {
+      "pass": 21,
+      "n": 60,
+      "pass_rate": 0.35
+    },
+    "4": {
+      "pass": 33,
+      "n": 65,
+      "pass_rate": 0.5077
+    },
+    "5": {
+      "pass": 6,
+      "n": 20,
+      "pass_rate": 0.3
+    },
+    "6": {
+      "pass": 6,
+      "n": 30,
+      "pass_rate": 0.2
+    }
+  },
+  "pass_rate_by_n_tiers": {
+    "3": {
+      "pass": 18,
+      "n": 55,
+      "pass_rate": 0.3273
+    },
+    "4": {
+      "pass": 42,
+      "n": 95,
+      "pass_rate": 0.4421
+    },
+    "5": {
+      "pass": 31,
+      "n": 55,
+      "pass_rate": 0.5636
+    },
+    "6": {
+      "pass": 40,
+      "n": 95,
+      "pass_rate": 0.4211
+    }
+  },
+  "pass_rate_by_vat": {
+    "0": {
+      "pass": 54,
+      "n": 110,
+      "pass_rate": 0.4909
+    },
+    "0.08": {
+      "pass": 33,
+      "n": 80,
+      "pass_rate": 0.4125
+    },
+    "0.1": {
+      "pass": 44,
+      "n": 110,
+      "pass_rate": 0.4
+    }
+  },
+  "kept_per_task_hist": {
+    "0": 10,
+    "1": 13,
+    "2": 11,
+    "3": 13,
+    "4": 8,
+    "5": 5
+  }
+}
